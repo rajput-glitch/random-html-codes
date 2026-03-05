@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Form </title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#6c7dc1; margin:0; }
+    .card { max-width: 520px; margin: 60px auto; background:#ffffff; padding: 24px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+    .field { margin: 14px 0; }
+    label { display:block; margin-bottom:6px; font-weight:600; }
+    input[type="text"], input[type="password"] { width:100%; padding:12px; border:1px solid #ddd; border-radius:10px; }
+    .row { display:flex; gap:14px; flex-wrap:wrap; }
+    .row label { display:inline; font-weight:500; margin:0; }
+    .group { padding: 10px 12px; border:1px solid #eee; border-radius:12px; }
+    input[type="submit"] { width:100%; padding:12px; border:0; border-radius:12px; font-weight:700; cursor:pointer; }
+    .btn{width: 100%; padding: 13px 14px; border: 0; border-radius: 10px; background: #7f9dff; color: #fff; font-weight: 800;}
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Register / Login Form</h2>
+    <form action="#" method="post">
+      <!-- Text input -->
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter username" required>
+      </div>
+
+      <!-- Password input -->
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter password" required>
+      </div>
+
+      <!-- Radio buttons -->
+      <div class="field group">
+        <label>Account Type (Radio)</label>
+        <div class="row">
+          <label><input type="radio" name="accountType" value="student" required> Student</label>
+          <label><input type="radio" name="accountType" value="business"> Business</label>
+          <label><input type="radio" name="accountType" value="creator"> Creator</label>
+        </div>
+      </div>
+
+      <!-- Checkboxes -->
+      <div class="field group">
+        <label>Interests (Checkboxes)</label>
+        <div class="row">
+          <label><input type="checkbox" name="interests" value="html"> HTML</label>
+          <label><input type="checkbox" name="interests" value="css"> CSS</label>
+          <label><input type="checkbox" name="interests" value="js"> JavaScript</label>
+        </div>
+      </div>
+
+      <!-- Submit button -->
+      <div class="btn">
+        <input type="submit" value="Submit">
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>
+
+  

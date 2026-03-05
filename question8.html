@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive List</title>
+    <style>
+        body {font-family: Arial, sans-serif; padding: 20px;}
+        input { padding: 5px; }
+        button {padding: 5px 10px; margin-left: 5px;}
+    </style>
+</head>
+<body>
+    <h2>Interactive List</h2>
+    <!-- Input and Button -->
+    <input type="text" id="itemInput" placeholder="Enter item">
+    <button onclick="addItem()">Add Item</button>
+
+    <!-- List -->
+    <ul id="itemList"></ul>
+    <script>
+        function addItem() {
+            var input = document.getElementById("itemInput");
+            var itemText = input.value;
+
+            if (itemText === "") {
+                alert("Please enter an item");
+                return;
+            }
+
+            // Create new list item
+            var li = document.createElement("li");
+            li.textContent = itemText;
+
+            // Append to list
+            var ul = document.getElementById("itemList");
+            ul.appendChild(li);
+
+            // Clear input
+            input.value = "";
+        }
+    </script>
+</body>
+</html>

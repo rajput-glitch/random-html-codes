@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Form Validation</title>
+    <style>
+        body {background: linear-gradient(135deg, #86e7c7, #b9db97); font-family: Arial, sans-serif; height: 100vh; display: flex;
+        justify-content: center; align-items: center;}
+        .form-box {background-color: #ffffff; padding: 25px 30px; border-radius: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.2);}
+        h2 {text-align: center; color: #333; margin-bottom: 20px; }
+        table {border-collapse: collapse; width: 100%;}
+        td { border: 1px solid #ccc; padding: 10px; color: #333;}
+        input[type="text"] {width: 95%; padding: 8px; border: 1px solid #aaa; border-radius: 5px;}
+        input[type="submit"] {background-color: #667eea;color: white;padding: 10px 20px; border: none; border-radius: 5px; 
+        cursor: pointer; font-size: 16px; }
+        input[type="submit"]:hover { background-color: #5a67d8;}
+    </style>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var phone = document.getElementById("phone").value;
+
+            if (name === "") {
+                alert("Name must not be empty");
+                return false;
+            }
+            if (email.indexOf("@") === -1) {
+                alert("Email must contain @");
+                return false;
+            }
+            if (phone.length !== 10 || isNaN(phone)) {
+                alert("Phone number must be exactly 10 digits");
+                return false;
+            }
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+    <div class="form-box">
+        <h2>Registration Form</h2>
+        <form onsubmit="return validateForm()">
+            <table>
+                <tr>
+                    <td>Name</td>
+                    <td><input type="text" id="name"></td>
+                </tr>
+
+                <tr>
+                    <td>Email</td>
+                    <td><input type="text" id="email"></td>
+                </tr>
+
+                <tr>
+                    <td>Phone</td>
+                    <td><input type="text" id="phone"></td>
+                </tr>
+
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Submit">
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</body>
+</html>

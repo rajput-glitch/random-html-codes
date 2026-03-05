@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Calculator</title>
+
+    <style>
+        body {
+            background: #185a9d);font-family: Arial, sans-serif; height: 100vh; display: flex; justify-content: center;align-items: center;}
+            .calculator {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            width: 300px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 8px;
+            border: 1px solid #ccc;
+            color: #333;
+        }
+
+        input, select {
+            width: 95%;
+            padding: 7px;
+            border-radius: 5px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            background-color: #185a9d;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #144a82;
+        }
+
+        .result {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 18px;
+            color: #185a9d;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        function calculate() {
+            var num1 = parseFloat(document.getElementById("num1").value);
+            var num2 = parseFloat(document.getElementById("num2").value);
+            var operation = document.getElementById("operation").value;
+            var result;
+
+            if (isNaN(num1) || isNaN(num2)) {
+                alert("Please enter valid numbers");
+                return;
+            }
+
+            if (operation === "add") {
+                result = num1 + num2;
+            } else if (operation === "subtract") {
+                result = num1 - num2;
+            } else if (operation === "multiply") {
+                result = num1 * num2;
+            } else if (operation === "divide") {
+                if (num2 === 0) {
+                    alert("Cannot divide by zero");
+                    return;
+                }
+                result = num1 / num2;
+            }
+
+            document.getElementById("result").innerHTML = "Result: " + result;
+        }
+    </script>
+</head>
+
+<body>
+
+    <div class="calculator">
+        <h2>Simple Calculator</h2>
+
+        <table>
+            <tr>
+                <td>Number 1</td>
+                <td><input type="text" id="num1"></td>
+            </tr>
+
+            <tr>
+                <td>Number 2</td>
+                <td><input type="text" id="num2"></td>
+            </tr>
+
+            <tr>
+                <td>Operation</td>
+                <td>
+                    <select id="operation">
+                        <option value="add">Add</option>
+                        <option value="subtract">Subtract</option>
+                        <option value="multiply">Multiply</option>
+                        <option value="divide">Divide</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2">
+                    <button onclick="calculate()">Calculate</button>
+                </td>
+            </tr>
+        </table>
+
+        <div class="result" id="result"></div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Inline vs Internal vs External CSS</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="mystyles.css">
+
+  <!-- Internal CSS -->
+  <style>
+    .internal-box {
+      background: #fff3cd;
+      border: 2px dashed #856404;
+      padding: 12px;
+      margin: 12px 0;
+      font-family: Arial, sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Inline CSS -->
+  <div style="background:#d1ecf1; border:2px solid #0c5460; padding:12px; margin:12px 0; font-family:Arial, sans-serif;">
+    This box is styled with <b>Inline CSS</b>.
+  </div>
+
+  <!-- Internal CSS -->
+  <div class="internal-box">
+    This box is styled with <b>Internal CSS</b> (inside &lt;style&gt;).
+  </div>
+
+  <!-- External CSS -->
+  <div class="external-box">
+    This box is styled with <b>External CSS</b> (from mystyles.css).
+  </div>
+
+</body>
+</html>
